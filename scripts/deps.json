@@ -1,0 +1,18 @@
+{
+  "freetype": {
+    "url": "https://github.com/snowie2000/freetype",
+    "commit": "ef771574d04721baf45a1b66bfb4692193603088"
+  },
+  "IniParser": {
+    "url": "https://github.com/snowie2000/IniParser",
+    "commit": "a457397ffa9d20e8df43e2c143c60da78c16c059"
+  },
+  "wow64ext": {
+    "url": "https://github.com/snowie2000/rewolf-wow64ext",
+    "commit": "667359c7967249dd9d28d8f8cef65b60e7e2d963"
+  },
+  "Detours": {
+    "url": "https://github.com/microsoft/Detours",
+    "commit": "8ec477064c39a260fb6d9916c3e602168e63c0a4"
+  }
+}
