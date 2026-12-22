@@ -1,5 +1,20 @@
 # How to build
 
+## Quick start
+
+You need git and Visual Studio 2022 with the "Desktop development with C++" workload. From the root of MacType, run:
+
+```powershell
+./scripts/build.ps1 -Platform x64
+./scripts/build.ps1 -Platform Win32
+```
+
+The script downloads each dependency at the commit pinned in `scripts/deps.json`, builds it into `lib`, and then builds the `Rel+Detours` configuration, which does not need EasyHook. Add `-SkipDeps` to reuse the libraries that are already in `lib`. To move to a newer dependency, change its commit in `scripts/deps.json`.
+
+The CI workflow in `.github/workflows/build.yml` runs the same script.
+
+## Building by hand
+
  1. **Compiler / IDE**
 
     Visual Studio 2019 with v142 toolkit has been tested and is working. Toolkits down to v120 should be able to compile the code, but be aware that the `_xp` ones might refuse to use the Windows 10 SDK.

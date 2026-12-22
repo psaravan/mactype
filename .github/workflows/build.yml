@@ -1,0 +1,38 @@
+name: Build
+
+on:
+  push:
+    branches: [directwrite]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Visual Studio 2022, which provides the v143 toolset the projects use.
+    runs-on: windows-2022
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [Win32, x64]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build
+        shell: pwsh
+        run: ./scripts/build.ps1 -Platform ${{ matrix.platform }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: MacType-${{ matrix.platform }}
+          if-no-files-found: error
+          path: |
+            Rel+Detours/*.dll
+            Rel+Detours/*.exe
+            Rel+Detours/*.pdb
+            x64/Rel+Detours/*.dll
+            x64/Rel+Detours/*.exe
+            x64/Rel+Detours/*.pdb
+            Release/*.exe
+            x64/Release/*.exe
